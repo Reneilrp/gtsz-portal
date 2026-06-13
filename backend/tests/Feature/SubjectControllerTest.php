@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Role;
 use App\Models\Subject;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,21 +18,25 @@ class SubjectControllerTest extends TestCase
     {
         parent::setUp();
 
+        // Ensure a role exists for the user factory
+        $role = Role::firstOrCreate(['name' => 'Admin', 'description' => 'Admin']);
+
         // Authenticate a user for the protected routes
         Sanctum::actingAs(
-            User::factory()->create(),
+            User::factory()->create(['role_id' => $role->id]),
             ['*']
         );
     }
 
     public function test_can_list_all_subjects(): void
     {
+        Subject::query()->delete();
         Subject::factory()->count(3)->create();
 
         $response = $this->getJson('/api/subjects');
 
         $response->assertStatus(200)
-            ->assertJsonCount(3);
+            ->assertJsonCount(3, 'data');
     }
 
     public function test_can_create_a_subject(): void
