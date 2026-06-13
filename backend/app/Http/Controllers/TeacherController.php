@@ -11,7 +11,7 @@ class TeacherController extends Controller
     public function index()
     {
         // Fetch teachers and include their linked User profile data (name, email)
-        $teachers = Teacher::with('user')->get();
+        $teachers = Teacher::with('user')->paginate(10);
 
         return response()->json($teachers);
     }
