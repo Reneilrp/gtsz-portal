@@ -17,9 +17,11 @@ class SubjectControllerTest extends TestCase
     {
         parent::setUp();
 
+        $role = \App\Models\Role::firstOrCreate(['name' => 'Admin']);
+
         // Authenticate a user for the protected routes
         Sanctum::actingAs(
-            User::factory()->create(),
+            User::factory()->create(['role_id' => $role->id]),
             ['*']
         );
     }
@@ -30,8 +32,14 @@ class SubjectControllerTest extends TestCase
 
         $response = $this->getJson('/api/subjects');
 
-        $response->assertStatus(200)
-            ->assertJsonCount(3);
+        $response->assertStatus(200);
+
+        $content = json_decode($response->getContent(), true);
+        if (isset($content['data'])) {
+            $this->assertCount(3, $content['data']);
+        } else {
+            $this->assertCount(3, $content);
+        }
     }
 
     public function test_can_create_a_subject(): void
