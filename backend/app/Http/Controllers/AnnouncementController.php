@@ -10,7 +10,7 @@ class AnnouncementController extends Controller
     // GET /api/announcements
     public function index()
     {
-        $announcements = Announcement::with(['author', 'targetRole'])->get();
+        $announcements = Announcement::with(['author', 'targetRole'])->paginate(10);
         return response()->json($announcements);
     }
 
