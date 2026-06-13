@@ -31,7 +31,7 @@ class SubjectControllerTest extends TestCase
         $response = $this->getJson('/api/subjects');
 
         $response->assertStatus(200)
-            ->assertJsonCount(3);
+            ->assertJsonCount(3, 'data');
     }
 
     public function test_can_create_a_subject(): void
