@@ -116,11 +116,17 @@ export default function UserManagement() {
     const [searchTerm, setSearchTerm] = useState('');
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const fetchUsers = async () => {
+    // Pagination state
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+
+    const fetchUsers = async (page = 1) => {
         setLoading(true);
         try {
-            const res = await api.get('/admin/users');
-            setUsers(res.data);
+            const res = await api.get('/admin/users', { params: { page } });
+            setUsers(res.data.data);
+            setCurrentPage(res.data.current_page);
+            setTotalPages(res.data.last_page);
         } catch (err) {
             console.error(err);
             // toast.error('Failed to load users');
@@ -131,8 +137,8 @@ export default function UserManagement() {
     };
 
     useEffect(() => {
-        fetchUsers();
-    }, []);
+        fetchUsers(currentPage);
+    }, [currentPage]);
 
     return (
         <div className="space-y-6">
@@ -257,6 +263,29 @@ export default function UserManagement() {
                         </tbody>
                     </table>
                 </div>
+
+                {/* Pagination Controls */}
+                {totalPages > 1 && (
+                    <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50">
+                        <button
+                            disabled={currentPage === 1 || loading}
+                            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                            className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-white transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            Previous
+                        </button>
+                        <span className="text-sm text-slate-600 font-medium">
+                            Page {currentPage} of {totalPages}
+                        </span>
+                        <button
+                            disabled={currentPage === totalPages || loading}
+                            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                            className="px-4 py-2 border border-slate-200 rounded-lg text-slate-600 hover:bg-white transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            Next
+                        </button>
+                    </div>
+                )}
             </div>
         </div>
     );

@@ -14,7 +14,7 @@ class AdminController extends Controller
      */
     public function getUsers()
     {
-        return response()->json(User::with('role')->latest()->get());
+        return response()->json(User::with('role')->latest()->paginate(10));
     }
 
     /**

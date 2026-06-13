@@ -16,7 +16,7 @@ import {
     Loader2,
     Check,
 } from "lucide-react";
-import Logo from "../../assets/Logo.png";
+import Logo from "../../assets/vite.svg";
 import api from "../../utils/api";
 import toast, { Toaster } from "react-hot-toast";
 
