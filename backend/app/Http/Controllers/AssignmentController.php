@@ -11,7 +11,7 @@ class AssignmentController extends Controller
     public function index()
     {
         // Load the assignment along with the section and subject it belongs to
-        $assignments = Assignment::with('section.subject')->get();
+        $assignments = Assignment::with('section.subject')->paginate(10);
         return response()->json($assignments);
     }
 
