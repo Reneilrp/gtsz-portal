@@ -30,9 +30,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     // Admin & Super Admin Routes
     Route::prefix('admin')->group(function () {
-        Route::get('/stats', [AdminController::class, 'getStats']);
-        Route::get('/users', [AdminController::class, 'getUsers']);
-        Route::post('/create-admin', [AdminController::class, 'createAdmin']);
+        Route::get('/stats', [AdminController::class, 'getStats'])->middleware('role:Admin,Super Admin');
+        Route::get('/users', [AdminController::class, 'getUsers'])->middleware('role:Admin,Super Admin');
+        Route::post('/create-admin', [AdminController::class, 'createAdmin'])->middleware('role:Super Admin');
     });
 
     Route::apiResource('students', StudentController::class);
