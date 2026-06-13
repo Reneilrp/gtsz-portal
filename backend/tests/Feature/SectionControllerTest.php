@@ -17,7 +17,7 @@ class SectionControllerTest extends TestCase
     public function test_update_validates_mass_assignment()
     {
         // Arrange: Create necessary relationships
-        $user = User::factory()->create();
+        $user = User::factory()->create(['role_id' => \App\Models\Role::firstOrCreate(['name' => 'Admin'])->id]);
         $schoolYear = SchoolYear::create([
             'label' => '2023-2024',
             'start_date' => '2023-08-01',
