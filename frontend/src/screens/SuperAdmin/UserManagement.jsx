@@ -123,7 +123,7 @@ export default function UserManagement() {
             setUsers(res.data);
         } catch (err) {
             console.error(err);
-            // toast.error('Failed to load users');
+            toast.error('Failed to load users');
             setUsers([]); // fallback
         } finally {
             setLoading(false);
