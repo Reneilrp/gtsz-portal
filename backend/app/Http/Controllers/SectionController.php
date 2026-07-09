@@ -36,12 +36,11 @@ class SectionController extends Controller
     // GET /api/sections/{id}
     public function show($id)
     {
-        // This is a heavy query: loads the section, subject, teacher, AND every enrolled student
+        // Removed heavy query students.user to improve performance
         $section = Section::with([
             'schoolYear',
             'subject',
-            'teacher.user',
-            'students.user' // Gets the student profiles linked to this specific section
+            'teacher.user'
         ])->findOrFail($id);
 
         return response()->json($section);
