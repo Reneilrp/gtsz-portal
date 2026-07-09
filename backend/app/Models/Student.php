@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'user_id',
         'student_number',
@@ -33,5 +35,10 @@ class Student extends Model
     public function sections()
     {
         return $this->belongsToMany(Section::class)->withTimestamps();
+    }
+
+    public function grades()
+    {
+        return $this->hasMany(Grade::class);
     }
 }
