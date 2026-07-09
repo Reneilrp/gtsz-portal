@@ -11,7 +11,7 @@ class GradeController extends Controller
     public function index()
     {
         // Load the grade, the student's profile, and the assignment details
-        $grades = Grade::with(['student.user', 'assignment'])->get();
+        $grades = Grade::with(['student.user', 'assignment'])->paginate(50);
         return response()->json($grades);
     }
 
