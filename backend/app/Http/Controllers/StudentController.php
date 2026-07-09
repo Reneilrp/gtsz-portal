@@ -48,7 +48,19 @@ class StudentController extends Controller
     public function update(Request $request, $id)
     {
         $student = Student::findOrFail($id);
-        $student->update($request->all());
+
+        $validated = $request->validate([
+            'user_id' => 'sometimes|required|exists:users,id',
+            'student_number' => 'sometimes|required|string|unique:students,student_number,' . $id,
+            'gender' => 'sometimes|required|string',
+            'birth_date' => 'sometimes|required|date',
+            'address' => 'sometimes|required|string',
+            'guardian_name' => 'sometimes|required|string',
+            'guardian_contact' => 'sometimes|required|string',
+            'school_year_id' => 'sometimes|required|exists:school_years,id',
+        ]);
+
+        $student->update($validated);
 
         return response()->json($student);
     }
