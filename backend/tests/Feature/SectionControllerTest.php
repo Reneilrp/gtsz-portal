@@ -9,6 +9,7 @@ use App\Models\SchoolYear;
 use App\Models\Subject;
 use App\Models\Teacher;
 use App\Models\User;
+use App\Models\Role;
 
 class SectionControllerTest extends TestCase
 {
@@ -17,7 +18,8 @@ class SectionControllerTest extends TestCase
     public function test_update_validates_mass_assignment()
     {
         // Arrange: Create necessary relationships
-        $user = User::factory()->create();
+        $role = Role::firstOrCreate(['name' => 'Super Admin']);
+        $user = User::factory()->create(['role_id' => $role->id]);
         $schoolYear = SchoolYear::create([
             'label' => '2023-2024',
             'start_date' => '2023-08-01',
