@@ -51,13 +51,13 @@ class AdminController extends Controller
      */
     public function getStats()
     {
-        $roles = Role::withCount('users')->get();
+        $rolesKeyed = Role::withCount('users')->get()->keyBy('name');
         
         $stats = [
             'totalUsers' => User::count(),
-            'admins' => $roles->where('name', 'Admin')->first()->users_count ?? 0,
-            'teachers' => $roles->where('name', 'Teacher')->first()->users_count ?? 0,
-            'students' => $roles->where('name', 'Student')->first()->users_count ?? 0,
+            'admins' => $rolesKeyed->get('Admin')?->users_count ?? 0,
+            'teachers' => $rolesKeyed->get('Teacher')?->users_count ?? 0,
+            'students' => $rolesKeyed->get('Student')?->users_count ?? 0,
         ];
 
         return response()->json($stats);
