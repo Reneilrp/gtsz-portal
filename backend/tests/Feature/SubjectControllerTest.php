@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Subject;
 use App\Models\User;
+use App\Models\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Laravel\Sanctum\Sanctum;
@@ -17,9 +18,11 @@ class SubjectControllerTest extends TestCase
     {
         parent::setUp();
 
+        $role = Role::firstOrCreate(['name' => 'Teacher']);
+
         // Authenticate a user for the protected routes
         Sanctum::actingAs(
-            User::factory()->create(),
+            User::factory()->create(['role_id' => $role->id]),
             ['*']
         );
     }
@@ -31,7 +34,7 @@ class SubjectControllerTest extends TestCase
         $response = $this->getJson('/api/subjects');
 
         $response->assertStatus(200)
-            ->assertJsonCount(3);
+            ->assertJsonCount(3, 'data'); // Since paginate(10) is used
     }
 
     public function test_can_create_a_subject(): void
