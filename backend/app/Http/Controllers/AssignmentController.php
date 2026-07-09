@@ -41,8 +41,16 @@ class AssignmentController extends Controller
     // PUT/PATCH /api/assignments/{id}
     public function update(Request $request, $id)
     {
+        $validated = $request->validate([
+            'section_id' => 'sometimes|required|exists:sections,id',
+            'title' => 'sometimes|required|string|max:255',
+            'description' => 'nullable|string',
+            'max_score' => 'sometimes|required|integer|min:1',
+            'due_date' => 'sometimes|required|date',
+        ]);
+
         $assignment = Assignment::findOrFail($id);
-        $assignment->update($request->all());
+        $assignment->update($validated);
         return response()->json($assignment);
     }
 
