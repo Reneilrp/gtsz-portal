@@ -10,7 +10,7 @@ class AttendanceController extends Controller
     // GET /api/attendances
     public function index()
     {
-        $attendances = Attendance::with(['student.user', 'section.subject'])->get();
+        $attendances = Attendance::with(['student.user', 'section.subject'])->paginate(50);
         return response()->json($attendances);
     }
 
