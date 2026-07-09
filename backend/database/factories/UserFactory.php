@@ -30,6 +30,7 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'password' => static::$password ??= Hash::make('password'),
             'status' => 'active',
+            'role_id' => \App\Models\Role::firstOrCreate(['name' => 'Student'])->id,
         ];
     }
 
